@@ -1,0 +1,16 @@
+name: Vérification de l'atelier
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer les bibliothèques Python
+        run: python3 -m pip install --quiet --break-system-packages pyyaml requests
+      # Contrôle la photo enregistrée par `make check` (travail/etat-keycloak.json) et vos réponses
+      - name: make check
+        run: python3 outils/verifier.py --ci

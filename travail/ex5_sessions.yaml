@@ -1,0 +1,25 @@
+# ============================================================================
+# Exercice 5 : couper un accès, vraiment
+# ----------------------------------------------------------------------------
+# Suivez les étapes du README (make depart, puis révocation dans la console).
+# Notez ce que vous OBSERVEZ, puis vérifiez avec : make check EX=5
+# ============================================================================
+
+# Q1. Juste après make depart, Paul Garnier peut-il ouvrir une NOUVELLE session,
+#     dans une fenêtre privée ? (oui / non)
+nouvelle_connexion_possible: ""
+
+# Q2. Et sa session DÉJÀ OUVERTE sur le portail, est-elle coupée ? (oui / non)
+#     Rechargez la page, attendez la fin des 2 minutes, rechargez encore.
+session_ouverte_coupee: ""
+
+# Q3. Sans révocation, combien d'HEURES pourrait-il encore travailler, au pire ?
+#     C'est l'un des réglages que vous venez de faire dans l'onglet Sessions.
+pire_cas_sans_revocation_heures: null
+
+# Q4. Après la révocation dans la console, combien de MINUTES au pire ?
+#     C'est la durée de vie du jeton d'accès déjà émis.
+pire_cas_apres_revocation_minutes: null
+
+# Q5. Quelle étape ajoutez-vous au processus de départ de la séance 2 ? (une phrase)
+etape_a_ajouter: ""

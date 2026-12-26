@@ -1,0 +1,25 @@
+{
+  "name": "Atelier S3 - Authentification, SSO, fédération",
+  "build": { "dockerfile": "Dockerfile", "context": ".." },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "forwardPorts": [8080, 5000],
+  "portsAttributes": {
+    "8080": { "label": "Console Keycloak", "onAutoForward": "silent" },
+    "5000": { "label": "Portail Paiements", "onAutoForward": "silent" },
+    "1389": { "label": "Annuaire LDAP", "onAutoForward": "ignore" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "postStartCommand": "make demarrer",
+  "postAttachCommand": "clear && make liens && echo 'Bienvenue ! Commencez par lire README.md, puis tapez : make check'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["redhat.vscode-yaml", "ms-python.python", "bierner.markdown-mermaid"],
+      "settings": {
+        "files.autoSave": "afterDelay",
+        "[yaml]": { "editor.tabSize": 2 },
+        "workbench.startupEditor": "readme"
+      }
+    },
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}

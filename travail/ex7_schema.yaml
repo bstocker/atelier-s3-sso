@@ -1,0 +1,65 @@
+# ============================================================================
+# Exercice 7 : le schéma d'authentification cible d'Alcyon
+# ----------------------------------------------------------------------------
+# Plus de clics : vous décidez. `make schema` en fait votre livrable fil rouge
+# n° 3 : livrables/schema-authentification.md
+# À lire avant : docs/populations.md. Vérifiez avec : make check EX=7
+#
+#   facteur         mot_de_passe        un seul facteur
+#                   mot_de_passe_totp   mot de passe + code à 6 chiffres
+#                   passkey             clé FIDO2 ou passkey, résiste à l'hameçonnage
+#                   badge_pin           badge + code personnel court
+#                   secret_machine      secret ou certificat d'une application
+#   protocole       oidc, saml ou client_credentials (application sans utilisateur)
+#   identite_geree_par   alcyon, partenaire ou adherent
+#   session_heures  durée maximale avant de se reconnecter
+#   pourquoi        votre raison, en une phrase
+# ============================================================================
+
+populations:
+  siege:                    # donné en exemple
+    facteur: mot_de_passe_totp
+    protocole: oidc
+    identite_geree_par: alcyon
+    session_heures: 10
+    pourquoi: "Une connexion par jour, avec un second facteur que tout le monde peut installer"
+  paiements:                # trésorerie : valide les virements
+    facteur: ""
+    protocole: ""
+    identite_geree_par: ""
+    session_heures: null
+    pourquoi: ""
+  administrateurs:          # serveurs, annuaire, Keycloak lui-même
+    facteur: ""
+    protocole: ""
+    identite_geree_par: ""
+    session_heures: null
+    pourquoi: ""
+  caisse:                   # 5 personnes par jour sur la même caisse
+    facteur: ""
+    protocole: ""
+    identite_geree_par: ""
+    session_heures: null
+    pourquoi: ""
+  logivia:                  # salariés du transporteur
+    facteur: ""
+    protocole: ""
+    identite_geree_par: ""
+    session_heures: null
+    pourquoi: ""
+  assistant_ia:             # agent qui lit les commandes, sans personne derrière l'écran
+    facteur: ""
+    protocole: ""
+    identite_geree_par: ""
+    session_heures: null
+    pourquoi: ""
+
+# La politique de mots de passe d'Alcyon, pour les comptes qui en ont encore un.
+mots_de_passe:
+  longueur_minimale: null          # nombre de caractères
+  changement_tous_les_jours: null  # nombre de jours, ou 0 si pas de changement périodique
+  liste_noire: ""                  # refuser les mots de passe connus ou volés ? oui / non
+  pourquoi: ""
+
+# Deux applications d'Alcyon n'acceptent que SAML. Que faites-vous ? (une phrase)
+applications_saml: ""

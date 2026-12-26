@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titre %}Coulisses{% endblock %}
+{% block corps %}
+<h1>Ce qui s'est passé pendant votre connexion</h1>
+<ol class="etapes">
+  <li class="carte"><h2>Le portail vous envoie chez Keycloak</h2>
+    <p>Votre navigateur transporte la demande. Elle ne contient aucun secret.</p>
+    <pre>GET {{ kc }}/realms/alcyon/protocol/openid-connect/auth
+{% for k, v in s.etapes.demande.items() %}  {{ k }} = {{ v }}
+{% endfor %}</pre></li>
+  <li class="carte"><h2>Vous prouvez votre identité, chez Keycloak</h2>
+    <p>Mot de passe, second facteur : le portail ne voit rien de cette étape.</p></li>
+  <li class="carte"><h2>Keycloak vous renvoie avec un code à usage unique</h2>
+    <pre>GET {{ s.etapes.demande.redirect_uri }}?code={{ s.etapes.code }}&amp;state={{ s.etapes.demande.state }}</pre></li>
+  <li class="carte"><h2>Le portail échange le code contre des jetons</h2>
+    <p>De serveur à serveur, sans passer par votre navigateur.</p>
+    <pre>POST .../token
+{{ s.etapes.echange|joli }}
+
+Réponse :
+{{ s.etapes.reponse|joli }}</pre></li>
+  <li class="carte"><h2>Le portail vérifie puis lit les jetons</h2>
+    <div class="deux">
+      <div><h3>ID token : qui êtes-vous ?</h3><pre>{{ s.identite|joli }}</pre></div>
+      <div><h3>Access token : que pouvez-vous demander ?</h3><pre>{{ s.acces|joli }}</pre></div>
+    </div>
+    <p class="discret">Émis à {{ s.acces.iat|heure }}, expire à {{ s.acces.exp|heure }} (heure du serveur).</p></li>
+</ol>
+{% endblock %}

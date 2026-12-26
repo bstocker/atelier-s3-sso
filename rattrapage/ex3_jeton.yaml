@@ -1,0 +1,35 @@
+# ============================================================================
+# Exercice 3 : lire le jeton
+# ----------------------------------------------------------------------------
+# Restez connecté au portail avec pgarnier (mot de passe Demo-2027!), puis tapez
+# dans le terminal : make jeton
+# Répondez ici, puis vérifiez avec : make check EX=3
+# ============================================================================
+
+# Q1. Quel champ (claim) indique QUI a émis le jeton ? Son nom fait 3 lettres.
+champ_emetteur: "iss"
+
+# Q2. À quelle application l'ID token est-il destiné ? Recopiez la valeur du champ aud.
+destinataire_id_token: "portail-paiements"
+
+# Q3. Combien de minutes le jeton d'accès (access token) est-il valable ?
+#     Calcul : (exp - iat) / 60. La commande make jeton affiche aussi la durée.
+duree_acces_minutes: 5
+
+# Q4. Avez-vous eu besoin d'un mot de passe ou d'une clé pour LIRE le jeton ? (oui / non)
+cle_necessaire_pour_lire: "non"
+
+# Q5. Tapez : make falsifier
+#     Le portail accepte-t-il le jeton dont on a changé les groupes ? (oui / non)
+#     Quel contrôle l'arrête ? Un mot, affiché par la commande.
+jeton_falsifie_accepte: "non"
+controle_qui_arrete: "signature"
+
+# Q6. Ouvrez docs/assertion-saml.xml : la même connexion, racontée par SAML.
+#     Pour chaque champ du jeton, donnez le nom de la balise XML équivalente,
+#     sans les chevrons ni « saml: ». Exemple : sub correspond à NameID.
+saml:
+  sub: NameID
+  iss: Issuer
+  aud: Audience
+  groups: Attribute      # la balise qui porte Name="groups"

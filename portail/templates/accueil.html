@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block corps %}
+{% if not s %}
+  <section class="carte seuil">
+    <h1>Validation des virements fournisseurs</h1>
+    {% if fin %}<p class="alerte"><strong>Votre session a pris fin.</strong> Keycloak a refusé de la renouveler : « {{ fin }} »</p>{% endif %}
+    {% if pret %}
+      <p>Ce portail ne vous demandera jamais votre mot de passe. La connexion se fait chez IDP-ALCYON.</p>
+      <a class="bouton" href="/connexion">Se connecter avec IDP-ALCYON</a>
+    {% else %}
+      <p class="alerte">Le portail n'est pas encore raccordé. Exercice 2 : collez le <strong>Client secret</strong> dans le fichier <code>.env</code>, puis rechargez cette page.</p>
+    {% endif %}
+  </section>
+{% else %}
+  {% if message %}<p class="succes">{{ message }}</p>{% endif %}
+  <section class="carte">
+    <h1>Bonjour {{ qui.name or qui.preferred_username }}</h1>
+    <dl class="fiche">
+      <div><dt>Identifiant</dt><dd><code>{{ qui.preferred_username }}</code></dd></div>
+      <div><dt>Niveau d'authentification (acr)</dt><dd><code>{{ qui.acr or "absent" }}</code></dd></div>
+      <div><dt>Jeton d'accès valable encore</dt><dd>{{ reste }} s{% if s.renouvellements %}, renouvelé {{ s.renouvellements }} fois{% endif %}</dd></div>
+      <div class="large"><dt>Groupes reçus dans le jeton</dt><dd>{% for g in groupes %}<code>{{ g }}</code> {% else %}<em>aucun : le jeton ne contient pas de claim « groups » (exercice 3)</em>{% endfor %}</dd></div>
+    </dl>
+  </section>
+  <section class="carte">
+    <h2>Virements en attente</h2>
+    {% if lecture %}
+    <table>
+      <thead><tr><th>Référence</th><th>Fournisseur</th><th>IBAN</th><th class="n">Montant</th><th></th></tr></thead>
+      <tbody>{% for v in virements %}
+        <tr><td><code>{{ v.id }}</code></td><td>{{ v.fournisseur }}</td><td>{{ v.iban }}</td><td class="n">{{ v.montant|euros }}</td>
+        <td class="n">{% if v.id in valides %}<span class="ok">Validé par {{ valides[v.id] }}</span>
+          {% elif paiement %}<form method="post" action="/valider/{{ v.id }}"><button>Valider</button></form>
+          {% else %}<span class="discret">Lecture seule</span>{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    {% else %}<p class="alerte">Vous êtes bien authentifié, mais votre jeton ne donne aucun droit sur les virements.</p>{% endif %}
+  </section>
+{% endif %}
+{% endblock %}

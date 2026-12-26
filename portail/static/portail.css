@@ -1,0 +1,23 @@
+:root{--nuit:#062c3a;--bleu:#00617f;--vert:#00a6a6;--clair:#e6f1f3;--texte:#14262d;--discret:#5b6f77;--rouge:#b3132b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;color:var(--texte);background:#f4f8f9}
+header{background:var(--nuit);color:#fff;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:14px 28px}
+.marque{color:#fff;font-weight:700;text-decoration:none}.marque span{color:#8fd6d6;font-weight:400;margin-left:6px}
+nav{display:flex;gap:22px}nav a{color:#fff}.sortir{color:#8fd6d6}
+main{max-width:1080px;margin:28px auto;padding:0 20px}
+h1{font-size:1.6rem;margin:0 0 14px}h2{font-size:1.12rem;margin:0 0 10px}h3{font-size:1rem;margin:0 0 6px;color:var(--bleu)}
+.carte{background:#fff;border:1px solid #d5e3e7;border-radius:8px;padding:22px 26px;margin:0 0 20px}
+.seuil{max-width:640px;margin:8vh auto}
+.bouton,button{display:inline-block;background:var(--bleu);color:#fff;border:0;border-radius:6px;padding:9px 18px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.bouton:hover,button:hover{background:var(--nuit)}:focus-visible{outline:3px solid var(--vert);outline-offset:2px}
+.fiche{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 26px;margin:0}.large{grid-column:1/-1}
+dt{color:var(--discret);font-size:.88rem}dd{margin:0}
+code{background:var(--clair);border-radius:4px;padding:1px 6px;font-size:.92em}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #dfeaed}th{color:var(--discret);font-weight:600;font-size:.88rem}
+.n{text-align:right;font-variant-numeric:tabular-nums}form{margin:0}
+.alerte{background:#fdecee;color:var(--rouge);border-radius:6px;padding:10px 14px}.succes{background:#dff3ea;color:#0a5a3a;border-radius:6px;padding:10px 14px}
+.ok{color:#0a6b45;font-weight:600}.discret{color:var(--discret)}
+pre{background:var(--nuit);color:#e8f4f5;border-radius:6px;padding:14px;overflow:auto;font-size:.84rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.etapes{padding-left:0;list-style:none;counter-reset:e}.etapes li{counter-increment:e}.etapes h2::before{content:counter(e) ". ";color:var(--vert)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:18px}.deux>div{min-width:0}@media(max-width:800px){.deux{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--discret);font-size:.85rem;padding:12px 0 30px}

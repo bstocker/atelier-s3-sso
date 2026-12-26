@@ -1,0 +1,65 @@
+# ============================================================================
+# Exercice 7 : le schéma d'authentification cible d'Alcyon
+# ----------------------------------------------------------------------------
+# Plus de clics : vous décidez. `make schema` en fait votre livrable fil rouge
+# n° 3 : livrables/schema-authentification.md
+# À lire avant : docs/populations.md. Vérifiez avec : make check EX=7
+#
+#   facteur         mot_de_passe        un seul facteur
+#                   mot_de_passe_totp   mot de passe + code à 6 chiffres
+#                   passkey             clé FIDO2 ou passkey, résiste à l'hameçonnage
+#                   badge_pin           badge + code personnel court
+#                   secret_machine      secret ou certificat d'une application
+#   protocole       oidc, saml ou client_credentials (application sans utilisateur)
+#   identite_geree_par   alcyon, partenaire ou adherent
+#   session_heures  durée maximale avant de se reconnecter
+#   pourquoi        votre raison, en une phrase
+# ============================================================================
+
+populations:
+  siege:                    # donné en exemple
+    facteur: mot_de_passe_totp
+    protocole: oidc
+    identite_geree_par: alcyon
+    session_heures: 10
+    pourquoi: "Une connexion par jour, avec un second facteur que tout le monde peut installer"
+  paiements:                # trésorerie : valide les virements
+    facteur: passkey
+    protocole: oidc
+    identite_geree_par: alcyon
+    session_heures: 4
+    pourquoi: "Un seul compte volé suffit pour payer un faux fournisseur ; la passkey ne fonctionne pas sur un faux site"
+  administrateurs:          # serveurs, annuaire, Keycloak lui-même
+    facteur: passkey
+    protocole: oidc
+    identite_geree_par: alcyon
+    session_heures: 4
+    pourquoi: "Cible prioritaire, comme l'a montré l'incident ; une clé FIDO2 par personne, et une clé de secours au coffre"
+  caisse:                   # 5 personnes par jour sur la même caisse
+    facteur: badge_pin
+    protocole: oidc
+    identite_geree_par: adherent
+    session_heures: 0.25
+    pourquoi: "Prise de poste en 3 secondes, sans téléphone, et on sait qui a fait la remise"
+  logivia:                  # salariés du transporteur
+    facteur: mot_de_passe_totp
+    protocole: oidc
+    identite_geree_par: partenaire
+    session_heures: 8
+    pourquoi: "Logivia connaît les départs de ses salariés ; le contrat lui impose le second facteur"
+  assistant_ia:             # agent qui lit les commandes, sans personne derrière l'écran
+    facteur: secret_machine
+    protocole: client_credentials
+    identite_geree_par: alcyon
+    session_heures: 0.25
+    pourquoi: "Aucune personne devant l'écran ; jeton court, droits en lecture, secret au coffre et renouvelé"
+
+# La politique de mots de passe d'Alcyon, pour les comptes qui en ont encore un.
+mots_de_passe:
+  longueur_minimale: 15            # nombre de caractères
+  changement_tous_les_jours: 0     # nombre de jours, ou 0 si pas de changement périodique
+  liste_noire: "oui"                 # refuser les mots de passe connus ou volés ? oui / non
+  pourquoi: "La longueur protège mieux que la complexité, et un changement imposé produit Alcyon2027!, puis Alcyon2028!"
+
+# Deux applications d'Alcyon n'acceptent que SAML. Que faites-vous ? (une phrase)
+applications_saml: "Keycloak parle aussi SAML : on les raccorde comme clients SAML du même realm, avec les mêmes facteurs, et on prévoit leur passage à OpenID Connect"

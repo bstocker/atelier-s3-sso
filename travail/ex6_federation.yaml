@@ -1,0 +1,19 @@
+# ============================================================================
+# Exercice 6 : faire confiance à un partenaire
+# ----------------------------------------------------------------------------
+# Répondez après avoir testé les comptes nferrand et intrus.
+# Vérifiez avec : make check EX=6
+# ============================================================================
+
+# Q1. Qui vérifie le mot de passe de Nora Ferrand ? (alcyon / logivia)
+qui_verifie_le_mot_de_passe: ""
+
+# Q2. Nora quitte Logivia. Qui doit couper son compte en premier ? (alcyon / logivia)
+qui_coupe_le_compte: ""
+
+# Q3. Le compte intrus de Logivia porte l'adresse e-mail de la directrice financière
+#     d'Alcyon. Keycloak lui a-t-il donné directement accès à son compte ? (oui / non)
+intrus_devient_directrice: ""
+
+# Q4. Que lui demande Keycloak, et pourquoi est-ce important ? (une phrase)
+protection_observee: ""

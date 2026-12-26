@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- La connexion d'Inès Lefort au portail, si le portail parlait SAML 2.0 au lieu d'OpenID Connect.
+     Exemple simplifié : dans la réalité, la signature est plus longue et les adresses sont complètes. -->
+<saml:Assertion xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion" ID="_7f3c" Version="2.0" IssueInstant="2027-01-19T14:02:10Z">
+
+  <!-- Qui a émis l'assertion -->
+  <saml:Issuer>https://idp.alcyon.example/realms/alcyon</saml:Issuer>
+
+  <!-- La preuve que personne ne l'a modifiée -->
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">...</ds:Signature>
+
+  <!-- De qui on parle -->
+  <saml:Subject>
+    <saml:NameID>ilefort</saml:NameID>
+  </saml:Subject>
+
+  <!-- Pendant combien de temps, et pour quelle application -->
+  <saml:Conditions NotBefore="2027-01-19T14:02:10Z" NotOnOrAfter="2027-01-19T14:07:10Z">
+    <saml:AudienceRestriction>
+      <saml:Audience>portail-paiements</saml:Audience>
+    </saml:AudienceRestriction>
+  </saml:Conditions>
+
+  <!-- Quand et comment la personne s'est authentifiée -->
+  <saml:AuthnStatement AuthnInstant="2027-01-19T14:02:08Z" SessionIndex="b1f0">
+    <saml:AuthnContext>
+      <saml:AuthnContextClassRef>urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport</saml:AuthnContextClassRef>
+    </saml:AuthnContext>
+  </saml:AuthnStatement>
+
+  <!-- Ce qu'on sait d'elle -->
+  <saml:AttributeStatement>
+    <saml:Attribute Name="groups">
+      <saml:AttributeValue>GRP-SAP-PAIEMENTS</saml:AttributeValue>
+      <saml:AttributeValue>GRP-BANQUE</saml:AttributeValue>
+    </saml:Attribute>
+  </saml:AttributeStatement>
+</saml:Assertion>
