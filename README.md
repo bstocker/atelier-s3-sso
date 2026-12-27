@@ -32,6 +32,8 @@ comme fournisseur d'identité. Votre mission : une seule porte d'entrée, solide
 
 > **Une page ne s'affiche plus ?** Le Codespace s'est mis en veille. Tapez `make demarrer`, attendez une minute, rechargez.
 >
+> **La console affiche « Something went wrong » ?** Tapez `make demarrer`, puis rechargez la page.
+>
 > **Pas de Codespace ?** Le dépôt fonctionne en local avec VS Code, l'extension *Dev Containers* et Docker.
 
 ## Comment ça marche

@@ -108,6 +108,18 @@ def lancer_keycloak() -> None:
     sys.exit("Keycloak ne démarre pas. Lisez la fin de .etat/keycloak.log, puis relancez : make demarrer")
 
 
+def autoriser_console(kc: Keycloak) -> None:
+    """Codespaces remplace l'en-tête Origin du navigateur par une adresse localhost. Keycloak ne la reconnaît pas et
+    refuse sa propre console (« Something went wrong »). On l'accepte, pour la console d'administration seulement : ce port
+    est privé, GitHub n'y laisse entrer que vous. À ne jamais faire en production."""
+    if KC_PUBLIC == KC_INTERNE:
+        return
+    c = kc.client("master", "security-admin-console")
+    if "*" not in c["webOrigins"]:
+        c["webOrigins"] = ["*"]
+        kc.modifier(f"/master/clients/{c['id']}", c)
+
+
 def liens() -> None:
     print(f"""
   Console Keycloak   {KC_PUBLIC}/admin        compte : {KC_ADMIN} / {KC_MDP}
@@ -125,7 +137,9 @@ def demarrer() -> None:
     if not ouvert(PORT_KC):
         lancer_keycloak()
     try:
-        logivia.preparer(Keycloak())
+        kc = Keycloak()
+        autoriser_console(kc)
+        logivia.preparer(kc)
     except ErreurKeycloak as e:
         sys.exit(str(e))
     if not ouvert(PORT_PORTAIL):
