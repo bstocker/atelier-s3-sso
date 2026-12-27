@@ -6,30 +6,45 @@
 # Répondez ici, puis vérifiez avec : make check EX=3
 # ============================================================================
 
-# Q1. Quel champ (claim) indique QUI a émis le jeton ? Son nom fait 3 lettres.
+# Q1. Qui a fabriqué ce jeton ?
+#     Un jeton est une liste de champs (« claims ») : le nom à gauche, la valeur à droite.
+#     Cherchez la ligne dont la valeur est l'adresse de Keycloak et finit par
+#     /realms/alcyon. Le texte gris dit « émetteur ».
+#     Écrivez le NOM du champ, à gauche (3 lettres), pas l'adresse.
 champ_emetteur: "iss"
 
-# Q2. À quelle application l'ID token est-il destiné ? Recopiez la valeur du champ aud.
+# Q2. Pour quelle application l'ID token est-il fabriqué ?
+#     make jeton affiche deux jetons : prenez le premier, « ID TOKEN ».
+#     Cherchez la ligne aud (« destinataire »). Cette fois, écrivez sa VALEUR, à droite.
 destinataire_id_token: "portail-paiements"
 
-# Q3. Combien de minutes le jeton d'accès (access token) est-il valable ?
-#     Calcul : (exp - iat) / 60. La commande make jeton affiche aussi la durée.
+# Q3. Combien de minutes le jeton d'accès est-il valable ?
+#     Prenez le second jeton, « ACCESS TOKEN ». Sa dernière ligne donne la durée de vie
+#     en secondes. Divisez par 60. Exemple : 600 secondes donnent 10.
 duree_acces_minutes: 5
 
-# Q4. Avez-vous eu besoin d'un mot de passe ou d'une clé pour LIRE le jeton ? (oui / non)
+# Q4. Pour LIRE le jeton, la commande make jeton vous a-t-elle demandé un mot de passe
+#     ou une clé ? (oui / non) La dernière ligne qu'elle affiche explique pourquoi.
 cle_necessaire_pour_lire: "non"
 
 # Q5. Tapez : make falsifier
-#     Le portail accepte-t-il le jeton dont on a changé les groupes ? (oui / non)
-#     Quel contrôle l'arrête ? Un mot, affiché par la commande.
+#     La commande présente trois jetons au portail. Regardez le n° 2, celui dont on a
+#     changé les groupes. 200 = accepté, 401 = refusé.
+#     a) Le portail accepte-t-il ce jeton n° 2 ? (oui / non)
+#     b) Quel élément du jeton l'a trahi ? Un mot, écrit dans la réponse du portail.
+#        C'est aussi la troisième partie du jeton dans make jeton.
 jeton_falsifie_accepte: "non"
 controle_qui_arrete: "signature"
 
 # Q6. Ouvrez docs/assertion-saml.xml : la même connexion, racontée par SAML.
-#     Pour chaque champ du jeton, donnez le nom de la balise XML équivalente,
-#     sans les chevrons ni « saml: ». Exemple : sub correspond à NameID.
+#     Une balise est un mot entre chevrons qui entoure une valeur.
+#     Exemple : <saml:NameID>ilefort</saml:NameID> dit de qui on parle, comme sub.
+#     On écrit donc NameID, sans les chevrons ni « saml: ». À vous pour les trois autres :
+#       iss     la balise qui entoure l'adresse de Keycloak
+#       aud     la balise qui entoure portail-paiements
+#       groups  la balise qui porte Name="groups"
 saml:
   sub: NameID
   iss: Issuer
   aud: Audience
-  groups: Attribute      # la balise qui porte Name="groups"
+  groups: Attribute

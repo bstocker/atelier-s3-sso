@@ -143,8 +143,8 @@ def ex3(e: dict) -> Resultat:
     d = charger_yaml("ex3_jeton.yaml", r)
     if d is None or not realm_present(e, r):
         return r
-    r.verifie(mot(d.get("champ_emetteur")) == "iss", "Q1 : cherchez le champ dont la valeur est l'adresse de votre realm Keycloak.")
-    r.verifie(mot(d.get("destinataire_id_token")) == "portail-paiements", "Q2 : lisez le champ aud de l'ID token, le premier des deux jetons.")
+    r.verifie(mot(d.get("champ_emetteur")) == "iss", "Q1 : dans make jeton, cherchez la ligne marquée « émetteur » et recopiez le nom du champ, à gauche (3 lettres).")
+    r.verifie(mot(d.get("destinataire_id_token")) == "portail-paiements", "Q2 : dans le premier jeton (ID TOKEN), cherchez la ligne aud et recopiez sa valeur, à droite.")
     n = nombre(d.get("duree_acces_minutes"))
     durees = {round(x["duree"] / 60, 1) for x in connexions(e)} | {5.0}
     r.verifie(n is not None and any(abs(n - x) <= 0.2 for x in durees), "Q3 : prenez l'access token, calculez exp - iat, puis divisez par 60. Un nombre, sans unité.")

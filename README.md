@@ -202,7 +202,24 @@ dans la console Keycloak.
 make jeton
 ```
 
-Répondez aux questions 1 à 4. Un **JWT** a trois parties : un en-tête, un contenu et une signature.
+La commande affiche deux jetons : l'**ID token**, puis l'**access token**. Chacun a trois parties : un en-tête, un contenu et une
+signature. Le contenu est une liste de champs, avec le nom à gauche, la valeur au milieu et une explication en gris à droite :
+
+```
+2. Contenu
+     iss                  "https://...-8080.app.github.dev/realms/alcyon"   ← émetteur
+     preferred_username   "pgarnier"                                        ← identifiant de connexion
+```
+
+| Nom du champ | Vient de l'anglais | Répond à la question |
+|---|---|---|
+| `iss` | *issuer* | Qui a fabriqué ce jeton ? |
+| `sub` | *subject* | De qui parle-t-il ? |
+| `aud` | *audience* | Pour quelle application est-il fait ? |
+| `iat` | *issued at* | Quand a-t-il été émis ? |
+| `exp` | *expiration* | Quand expire-t-il ? |
+
+Répondez aux questions 1 à 4. Les noms sont dans le tableau ; les valeurs sont dans **votre** jeton.
 
 **2. Tricher (3 min).** Et si Paul s'ajoutait lui-même le droit de payer ?
 
@@ -210,7 +227,8 @@ Répondez aux questions 1 à 4. Un **JWT** a trois parties : un en-tête, un con
 make falsifier
 ```
 
-Répondez à la question 5.
+La commande présente trois jetons au portail : le vrai, un jeton modifié, puis un jeton qui se dit non signé. Le portail répond
+`200` s'il accepte et `401` s'il refuse. Répondez à la question 5.
 
 **3. Mettre les droits dans le jeton (7 min).** Pour l'instant, le portail sait **qui** est là, pas **ce qu'il peut faire**.
 **Clients → portail-paiements → onglet Client scopes → portail-paiements-dedicated → Configure a new mapper →
@@ -238,7 +256,9 @@ make check EX=3
 
 <details><summary>💡 Indices</summary>
 
-- `iat` et `exp` sont des nombres de secondes depuis 1970. Exemple : `exp` = 1000 et `iat` = 400 donnent (1000 - 400) / 60 = **10 minutes**.
+- Question 1 : on demande le **nom** du champ. Question 2 : on demande sa **valeur**.
+- Question 3 : `iat` et `exp` sont des nombres de secondes depuis 1970. Exemple : `exp` = 1000 et `iat` = 400 donnent (1000 - 400) / 60 = **10 minutes**.
+- `make falsifier` répond « Ce jeton a expiré » : rechargez la page du portail, puis recommencez.
 - Question 2 : `make jeton` affiche deux jetons. L'**ID token** dit au portail qui est là. L'**access token** sert à demander une action.
 - Question 6 : écrivez le nom de la balise sans `saml:`. Pour `sub`, la balise est `NameID`.
 - Les groupes n'apparaissent pas : un jeton déjà émis ne change plus. Déconnectez-vous, puis reconnectez-vous.
