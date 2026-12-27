@@ -164,8 +164,19 @@ guillemets. Inutile de redémarrer.
 CLIENT_SECRET=aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY     ← exemple, le vôtre est différent
 ```
 
-**3. Essayer.** Sur le portail, connectez-vous avec `pgarnier`. Puis ouvrez **Coulisses**, en haut à droite : le portail y
-raconte les étapes, avec les vraies valeurs. Repérez **le code**, puis **l'échange**.
+**3. Essayer.** Sur le portail, connectez-vous avec `pgarnier`, mot de passe `Demo-2027!`. La page affiche « Bonjour Paul Garnier ».
+
+**4. Comprendre ce qui vient de se passer (3 min).** Rien à saisir ici : vous vérifiez que le portail n'a jamais eu le mot de
+passe de Paul. Cliquez sur **Coulisses**, en haut à droite du portail. La page montre votre propre connexion, en cinq étapes :
+
+| Étape de la page | Ce que vous y voyez | Ce qu'il faut en conclure |
+|---|---|---|
+| 2 | « Le portail ne voit rien de cette étape » | Paul a tapé son mot de passe chez Keycloak, pas sur le portail |
+| 3 | `code=...` dans l'adresse de retour | Le navigateur n'apporte qu'un ticket, valable une seule fois |
+| 4 | Le portail donne ce code et son secret, et reçoit des jetons | Un code volé ne suffit pas : il faut aussi le secret copié dans `.env` |
+| 5 | Le contenu des jetons | Le portail sait enfin qui est là, grâce à Keycloak |
+
+Si vous savez expliquer pourquoi un voleur ne peut rien faire du code seul, l'exercice est réussi.
 
 ```bash
 make check EX=2
@@ -411,7 +422,8 @@ de valider**. Il le demande avec le paramètre `acr_values`, et lit la réponse 
 3. Construisez un flux `browser-renforce` avec deux sous-flux conditionnels, chacun commençant par
    **Condition - Level of Authentication** : niveau 1 avec *Username Password Form* ; niveau 2, *Max Age* `0`, avec *OTP Form*.
    Activez-le avec **Bind flow**.
-4. Avec `ilefort`, validez V-1042 (9 350 €), puis V-1043 (612 000 €). Comparez les deux dans **Coulisses**.
+4. Avec `ilefort`, validez V-1042 (9 350 €), puis V-1043 (612 000 €). Après chacun, regardez le champ `acr` dans
+   **Coulisses** : il passe de `simple` à `renforce`. C'est la preuve que le code a été redemandé pour le gros virement.
 
 Vous préférez étudier le résultat ? `make rattrapage EX=A` construit le flux. Vérification : `make check EX=A`.
 
