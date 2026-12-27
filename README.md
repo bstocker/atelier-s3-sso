@@ -77,7 +77,7 @@ Les personnes que vous allez croiser, toutes avec le mot de passe `Demo-2027!` :
 ---
 
 ### Exercice 1 : raccorder Keycloak à l'annuaire
-Dans la console Keycloak
+**Où travailler :** tout se règle dans la console Keycloak.
 
 Keycloak ne crée pas de nouveaux comptes : il **interroge l'annuaire** de la séance 2. Un départ traité dans l'annuaire vaut
 donc aussi pour Keycloak.
@@ -130,7 +130,8 @@ make check EX=1
 </details>
 
 ### Exercice 2 : brancher le portail en OpenID Connect
-Dans la console, puis dans le fichier `.env`
+**Où travailler :** à deux endroits. Vous déclarez d'abord le portail dans la **console Keycloak** (étape 1). Vous copiez ensuite le
+secret qu'elle vous donne dans le fichier **`.env`**, dans VS Code (étape 2).
 
 Le portail ne demandera jamais de mot de passe. Il envoie la personne chez Keycloak, qui la renvoie avec un **code** à usage
 unique. Le portail échange ce code, de serveur à serveur, contre des **jetons**.
@@ -155,8 +156,13 @@ Valid redirect URIs               https://mon-codespace-5000.app.github.dev/reto
 Valid post logout redirect URIs   https://mon-codespace-5000.app.github.dev/
 ```
 
-**2. Donner le secret au portail.** Onglet **Credentials**, copiez **Client Secret**. Dans VS Code, ouvrez le fichier `.env`
-(à la racine) et collez-le juste après `CLIENT_SECRET=`, sans espace ni guillemets. Inutile de redémarrer.
+**2. Donner le secret au portail.** Onglet **Credentials**, copiez **Client Secret**. Dans VS Code, ouvrez le fichier `.env` :
+il est dans la liste de gauche, au même niveau que `README.md`. Collez le secret juste après `CLIENT_SECRET=`, sans espace ni
+guillemets. Inutile de redémarrer.
+
+```
+CLIENT_SECRET=aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY     ← exemple, le vôtre est différent
+```
 
 **3. Essayer.** Sur le portail, connectez-vous avec `pgarnier`. Puis ouvrez **Coulisses**, en haut à droite : le portail y
 raconte les étapes, avec les vraies valeurs. Repérez **le code**, puis **l'échange**.
@@ -176,7 +182,8 @@ make check EX=2
 </details>
 
 ### Exercice 3 : lire le jeton et y mettre les droits
-Fichier : `travail/ex3_jeton.yaml`
+**Où travailler :** vous tapez les commandes dans le terminal et notez vos réponses dans `travail/ex3_jeton.yaml`. L'étape 3 se fait
+dans la console Keycloak.
 
 **1. Lire (10 min).** Restez connecté avec `pgarnier` et tapez :
 
@@ -229,7 +236,7 @@ make check EX=3
 </details>
 
 ### Exercice 4 : exiger un second facteur pour payer
-Dans la console
+**Où travailler :** tout se règle dans la console Keycloak, puis vous essayez sur le portail.
 
 Celles et ceux qui valident les virements doivent présenter un code à 6 chiffres. Les autres gardent leur mot de passe seul.
 La règle s'écrit donc ainsi : **si** la personne a le rôle `mfa-obligatoire`, **alors** demander le code.
@@ -281,7 +288,7 @@ make check EX=4
 </details>
 
 ### Exercice 5 : couper un accès, vraiment
-Fichier : `travail/ex5_sessions.yaml`
+**Où travailler :** les réglages se font dans la console Keycloak. Vous notez ce que vous observez dans `travail/ex5_sessions.yaml`.
 
 En séance 2, le départ verrouillait le compte et retirait les droits. Est-ce que la personne est vraiment dehors ?
 
@@ -319,7 +326,7 @@ make check EX=5
 </details>
 
 ### Exercice 6 : fédérer un partenaire
-Fichier : `travail/ex6_federation.yaml`
+**Où travailler :** les réglages se font dans la console Keycloak. Vous notez vos réponses dans `travail/ex6_federation.yaml`.
 
 Les 400 salariés du transporteur **Logivia** ont déjà un compte chez leur employeur. Plutôt que d'en créer 400 de plus,
 Alcyon va **faire confiance** au fournisseur d'identité de Logivia. Il est déjà en service, dans un autre realm.
@@ -366,7 +373,7 @@ make check EX=6
 </details>
 
 ### Exercice 7 : le schéma d'authentification cible
-Fichier : `travail/ex7_schema.yaml` · à lire : [`docs/populations.md`](docs/populations.md) (4 min)
+**Où travailler :** dans le fichier `travail/ex7_schema.yaml`, sans la console. À lire d'abord : [`docs/populations.md`](docs/populations.md) (4 min)
 
 Plus de clics. Alcyon a six populations très différentes, du siège à la caisse, et un assistant d'IA. Pour chacune : quel
 facteur, quel protocole, qui gère l'identité, combien de temps dure la session. Et surtout **pourquoi**. Il n'y a pas une
