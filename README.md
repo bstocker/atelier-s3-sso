@@ -34,6 +34,13 @@ comme fournisseur d'identité. Votre mission : une seule porte d'entrée, solide
 >
 > **La console affiche « Something went wrong » ?** Tapez `make demarrer`, puis rechargez la page.
 >
+> **GitHub vous demande de vous identifier dans une fenêtre privée ?** Les deux adresses sont restées privées. Tapez
+> `make public`. Si cela ne suffit pas, faites-le à la main : onglet **PORTS** à côté du terminal, clic droit sur le port
+> **8080**, **Port Visibility → Public**, puis la même chose pour le port **5000**.
+>
+> **Ces adresses sont publiques** pendant l'atelier : toute personne qui les connaît peut les ouvrir, et le mot de passe de la
+> console est écrit ici. Ne les partagez pas, n'y mettez aucune donnée réelle, et arrêtez votre Codespace à la fin de la séance.
+>
 > **Pas de Codespace ?** Le dépôt fonctionne en local avec VS Code, l'extension *Dev Containers* et Docker.
 
 ## Comment ça marche
@@ -370,7 +377,8 @@ Un **Save** par onglet.
 1. Connectez-vous au portail avec `pgarnier` et **laissez la page ouverte**.
 2. Dans le terminal : `make depart`. Paul est verrouillé et perd ses groupes, comme en séance 2.
 3. Rechargez la page de Paul. Attendez deux minutes, rechargez encore.
-4. Dans une **fenêtre privée**, essayez de vous connecter avec `pgarnier`.
+4. Ouvrez une **fenêtre privée**, collez-y l'adresse du portail (`make liens`) et essayez de vous connecter avec `pgarnier`.
+   Si GitHub vous demande de vous identifier, tapez `make public`.
 
 Répondez aux questions 1 à 3 dans `travail/ex5_sessions.yaml`.
 

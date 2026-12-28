@@ -3,11 +3,12 @@ PY ?= python3
 EX ?=
 CLE ?=
 
-.PHONY: aide demarrer liens zero check jeton falsifier code depart retour schema rattrapage
+.PHONY: aide demarrer liens public zero check jeton falsifier code depart retour schema rattrapage
 
 aide:
 	@echo "make demarrer          démarre l'annuaire, Keycloak et le portail (automatique à l'ouverture)"
 	@echo "make liens             affiche les adresses de la console et du portail"
+	@echo "make public            rend ces deux adresses publiques (automatique au démarrage)"
 	@echo "make check             vérifie tous les exercices (EX=3 pour un seul)"
 	@echo "make jeton             affiche les jetons reçus par le portail (exercice 3)"
 	@echo "make falsifier         essaie de tricher avec un jeton modifié (exercice 3)"
@@ -22,6 +23,9 @@ demarrer:
 
 liens:
 	@$(PY) outils/serveur.py liens
+
+public:
+	@$(PY) outils/serveur.py public
 
 zero:
 	@$(PY) outils/serveur.py zero

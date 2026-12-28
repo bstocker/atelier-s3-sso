@@ -110,14 +110,41 @@ def lancer_keycloak() -> None:
 
 def autoriser_console(kc: Keycloak) -> None:
     """Codespaces remplace l'en-tête Origin du navigateur par une adresse localhost. Keycloak ne la reconnaît pas et
-    refuse sa propre console (« Something went wrong »). On l'accepte, pour la console d'administration seulement : ce port
-    est privé, GitHub n'y laisse entrer que vous. À ne jamais faire en production."""
+    refuse sa propre console (« Something went wrong »). On l'accepte, pour la console d'administration seulement. À ne
+    jamais faire en production."""
     if KC_PUBLIC == KC_INTERNE:
         return
     c = kc.client("master", "security-admin-console")
     if "*" not in c["webOrigins"]:
         c["webOrigins"] = ["*"]
         kc.modifier(f"/master/clients/{c['id']}", c)
+
+
+def publier_ports() -> None:
+    """Rend publiques les adresses de la console et du portail, pour qu'une fenêtre privée s'ouvre sans compte GitHub.
+    Codespaces les repasse en privé à chaque arrêt : on recommence donc à chaque démarrage."""
+    nom = os.environ.get("CODESPACE_NAME")
+    if not nom:
+        return
+    commande = ["gh", "codespace", "ports", "visibility", f"{PORT_KC}:public", f"{PORT_PORTAIL}:public", "-c", nom]
+    erreur = ""
+    for essai in range(2):
+        if essai:
+            time.sleep(3)
+        try:
+            r = subprocess.run(commande, capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL)
+        except FileNotFoundError:
+            erreur = "l'outil gh n'est pas installé dans ce Codespace"
+            break
+        except subprocess.TimeoutExpired:
+            erreur = "pas de réponse de GitHub"
+            continue
+        if r.returncode == 0:
+            print("Les adresses de la console et du portail sont publiques : une fenêtre privée s'ouvre sans compte GitHub.")
+            return
+        erreur = (r.stderr.strip().splitlines() or ["erreur inconnue"])[-1]
+    print(f"""Les adresses n'ont pas pu être rendues publiques ({erreur}).
+Faites-le à la main : onglet PORTS, clic droit sur le port {PORT_KC}, Port Visibility → Public. Pareil pour le port {PORT_PORTAIL}.""")
 
 
 def liens() -> None:
@@ -144,6 +171,7 @@ def demarrer() -> None:
         sys.exit(str(e))
     if not ouvert(PORT_PORTAIL):
         lancer("portail", [sys.executable, str(RACINE / "portail" / "app.py")])
+    publier_ports()
 
 
 def arreter() -> None:
@@ -164,6 +192,9 @@ def main() -> int:
         ENV.unlink(missing_ok=True)
     if action in ("demarrer", "zero"):
         demarrer()
+    if action == "public":
+        publier_ports()
+        return 0
     liens()
     return 0
 
