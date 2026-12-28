@@ -247,8 +247,20 @@ Group Membership** :
 
 ![Le mapper de groupes](docs/images/ex3-groupes.png)
 
-**Save**. Déconnectez-vous du portail, puis connectez-vous avec `ilefort`, et enfin avec `kbenali`, qui est **acheteur**.
-Qui voit les boutons **Valider** ? Est-ce normal ?
+**Save**. Déconnectez-vous du portail, puis connectez-vous avec `ilefort`, qui est trésorière. Recommencez avec `kbenali`, qui est
+**acheteur**. **Rien à écrire ici**, c'est une observation : pour chacun, la page affiche-t-elle les boutons **Valider** à côté
+des virements ? Est-ce normal, vu son métier ? Faites-vous une idée, puis comparez :
+
+<details><summary>🔎 Ce qu'il fallait observer</summary>
+
+| Compte | Boutons **Valider** | Ce qu'il faut en conclure |
+|---|---|---|
+| `ilefort`, trésorière | Oui | C'est normal. Son groupe `GRP-SAP-PAIEMENTS` est maintenant dans le jeton, et le portail le lit |
+| `kbenali`, acheteur | Oui | Ce n'est **pas** normal : la même personne peut commander et payer |
+
+Le portail et Keycloak font bien leur travail. Le mauvais droit vient de l'annuaire, et le SSO le transmet tel quel. Nous le
+corrigerons en séance 4.
+</details>
 
 ![Le portail vu par Inès Lefort](docs/images/portail.png)
 
@@ -344,10 +356,11 @@ Un **Save** par onglet.
 3. Rechargez la page de Paul. Attendez deux minutes, rechargez encore.
 4. Dans une **fenêtre privée**, essayez de vous connecter avec `pgarnier`.
 
-Répondez aux questions 1 à 3.
+Répondez aux questions 1 à 3 dans `travail/ex5_sessions.yaml`.
 
 **3. Révoquer.** **Users**, cherchez `pgarnier`, onglet **Sessions → Logout all sessions → Confirm**. Rechargez la page de Paul
-toutes les 30 secondes. Combien de temps faut-il ? Répondez aux questions 4 et 5.
+toutes les 30 secondes. Notez au bout de combien de temps il est
+déconnecté, puis répondez aux questions 4 et 5 dans le même fichier.
 
 ```bash
 make check EX=5
@@ -393,7 +406,9 @@ Pour choisir le groupe : **Select group**, cherchez `PARTENAIRE`, ouvrez-le, pui
 | Compte | Mot de passe | Ce qu'il faut observer |
 |---|---|---|
 | `nferrand` | `Logivia-2027!` | L'adresse de la page où vous tapez le mot de passe, puis les groupes reçus |
-| `intrus` | `Logivia-2027!` | Son adresse e-mail est celle de la directrice financière d'Alcyon. Que se passe-t-il ? |
+| `intrus` | `Logivia-2027!` | Son adresse e-mail est celle de la directrice financière d'Alcyon. Entre-t-il directement dans son compte, ou Keycloak demande-t-il quelque chose ? |
+
+Répondez ensuite aux quatre questions de `travail/ex6_federation.yaml`.
 
 ```bash
 make check EX=6
@@ -452,7 +467,7 @@ de valider**. Il le demande avec le paramètre `acr_values`, et lit la réponse 
 
 Vous préférez étudier le résultat ? `make rattrapage EX=A` construit le flux. Vérification : `make check EX=A`.
 
-**À discuter :** le portail vérifie-t-il `acr` au retour ? Que se passerait-il s'il se contentait de le demander ?
+**À discuter à l'oral, rien à écrire :** le portail vérifie-t-il `acr` au retour ? Que se passerait-il s'il se contentait de le demander ?
 
 ### Parcours B : se passer de mot de passe (*passkeys*)
 
@@ -464,7 +479,7 @@ Vous préférez étudier le résultat ? `make rattrapage EX=A` construit le flux
 
 Vérification : `make check EX=B`.
 
-**À discuter :** pourquoi un faux site ne peut-il pas utiliser cette passkey ? Que faites-vous si Nadia perd son appareil ?
+**À discuter à l'oral, rien à écrire :** pourquoi un faux site ne peut-il pas utiliser cette passkey ? Que faites-vous si Nadia perd son appareil ?
 Une passkey synchronisée entre appareils convient-elle à une administratrice ?
 
 ### Parcours C : comparer Ping AM (ForgeRock) et Keycloak
@@ -472,7 +487,7 @@ Une passkey synchronisée entre appareils convient-elle à une administratrice ?
 Vous administrez l'un des deux ? Remplissez [`livrables/comparaison-ping-keycloak.md`](livrables/comparaison-ping-keycloak.md).
 Comparez les produits, jamais la configuration de votre entreprise. Votre tableau servira au groupe.
 
-**Encore plus loin :**
+**Encore plus loin**, pour vous, sans réponse à rendre :
 - Un partenaire utilise Microsoft Entra ID. Quels champs de l'exercice 6 changent, et qui vous donne leurs valeurs ?
 - Dans le realm `alcyon`, créez un client `assistant-ia` avec *Service account roles* seulement, puis demandez-lui un jeton en
   `client_credentials`. Quel champ manque par rapport au jeton de Paul ?
