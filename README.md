@@ -462,8 +462,8 @@ make schema
 `make schema` crée un **nouveau fichier**, `livrables/schema-authentification.md` : c'est votre livrable fil rouge n° 3.
 
 **Voir le schéma.** Dans la liste des fichiers à gauche, ouvrez le dossier `livrables` et cliquez sur `schema-authentification.md`.
-Il s'ouvre mis en page, avec le dessin. Si vous voyez du texte brut, cliquez dedans puis appuyez sur **Ctrl + Maj + V**
-(**Cmd + Maj + V** sur Mac). Poussez ensuite ce fichier sur GitHub, qui affiche aussi le dessin.
+Si vous voyez du texte brut au lieu du dessin, cliquez sur le bouton **Ouvrir en mode aperçu** (*Open Preview* si VS Code est en
+anglais), en haut à droite du fichier. Poussez ensuite ce fichier sur GitHub, qui affiche aussi le dessin.
 
 <details><summary>💡 Indices</summary>
 
