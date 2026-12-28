@@ -289,9 +289,18 @@ make check EX=3
 Celles et ceux qui valident les virements doivent présenter un code à 6 chiffres. Les autres gardent leur mot de passe seul.
 La règle s'écrit donc ainsi : **si** la personne a le rôle `mfa-obligatoire`, **alors** demander le code.
 
-**1. Créer le rôle et le donner au groupe.**
-- **Realm roles → Create role** : `mfa-obligatoire` → **Save**.
-- **Groups → GRP-SAP-PAIEMENTS → onglet Role mapping → Assign role → Realm roles**, cochez `mfa-obligatoire` → **Assign**.
+**1. Créer le rôle, puis le donner au groupe.** Ce sont **deux** réglages, dans deux menus différents. Un rôle que personne n'a
+reçu ne sert à rien : sans le second réglage, le code ne sera jamais demandé.
+
+- **Créer le rôle.** Menu **Realm roles → Create role**, *Role name* : `mfa-obligatoire` → **Save**.
+- **Donner le rôle au groupe de ceux qui paient.**
+  1. Menu **Groups**, cliquez sur `GRP-SAP-PAIEMENTS`, puis sur l'onglet **Role mapping**.
+  2. Bouton **Assign role → Realm roles**.
+  3. Cochez `mfa-obligatoire`, puis **Assign**.
+
+Vérifiez avant de continuer : `mfa-obligatoire` doit apparaître dans l'onglet **Role mapping** du groupe, comme ici :
+
+![Le rôle mfa-obligatoire donné au groupe GRP-SAP-PAIEMENTS](docs/images/ex4-role-groupe.png)
 
 **2. Copier le parcours de connexion.** On ne touche jamais à l'original.
 **Authentication**, ligne `browser`, menu **⋮ → Duplicate**, nom : `browser-mfa-paiements`.
