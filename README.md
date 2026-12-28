@@ -130,7 +130,7 @@ make check EX=1
 </details>
 
 ### Exercice 2 : brancher le portail en OpenID Connect
-**Où travailler :** à deux endroits. Vous déclarez d'abord le portail dans la **console Keycloak** (étape 1). Vous copiez ensuite le
+**Où travailler :** à deux endroits. Vous déclarez d'abord le portail dans la **console Keycloak**, realm `alcyon` (étape 1). Vous copiez ensuite le
 secret qu'elle vous donne dans le fichier **`.env`**, dans VS Code (étape 2).
 
 Le portail ne demandera jamais de mot de passe. Il envoie la personne chez Keycloak, qui la renvoie avec un **code** à usage
@@ -231,6 +231,11 @@ La commande présente trois jetons au portail : le vrai, un jeton modifié, puis
 `200` s'il accepte et `401` s'il refuse. Répondez à la question 5 : elle porte seulement sur le **jeton n° 2**, le jeton modifié.
 
 **3. Mettre les droits dans le jeton (7 min).** Pour l'instant, le portail sait **qui** est là, pas **ce qu'il peut faire**.
+
+> **Retournez dans la console et vérifiez d'abord le realm**, en haut du menu de gauche : à côté de *Current realm*, vous devez
+> lire `alcyon`. Si vous lisez `Keycloak`, vous êtes dans le realm d'administration (`master`) et `portail-paiements` n'est
+> pas dans la liste des clients. Cliquez sur **Manage realms**, puis sur `alcyon`.
+
 **Clients → portail-paiements → onglet Client scopes → portail-paiements-dedicated → Configure a new mapper →
 Group Membership** :
 
@@ -267,7 +272,7 @@ make check EX=3
 </details>
 
 ### Exercice 4 : exiger un second facteur pour payer
-**Où travailler :** tout se règle dans la console Keycloak, puis vous essayez sur le portail.
+**Où travailler :** tout se règle dans la console Keycloak, realm `alcyon`, puis vous essayez sur le portail.
 
 Celles et ceux qui valident les virements doivent présenter un code à 6 chiffres. Les autres gardent leur mot de passe seul.
 La règle s'écrit donc ainsi : **si** la personne a le rôle `mfa-obligatoire`, **alors** demander le code.
@@ -319,7 +324,7 @@ make check EX=4
 </details>
 
 ### Exercice 5 : couper un accès, vraiment
-**Où travailler :** les réglages se font dans la console Keycloak. Vous notez ce que vous observez dans `travail/ex5_sessions.yaml`.
+**Où travailler :** les réglages se font dans la console Keycloak, realm `alcyon`. Vous notez ce que vous observez dans `travail/ex5_sessions.yaml`.
 
 En séance 2, le départ verrouillait le compte et retirait les droits. Est-ce que la personne est vraiment dehors ?
 
@@ -357,7 +362,7 @@ make check EX=5
 </details>
 
 ### Exercice 6 : fédérer un partenaire
-**Où travailler :** les réglages se font dans la console Keycloak. Vous notez vos réponses dans `travail/ex6_federation.yaml`.
+**Où travailler :** les réglages se font dans la console Keycloak, realm `alcyon`. Vous notez vos réponses dans `travail/ex6_federation.yaml`.
 
 Les 400 salariés du transporteur **Logivia** ont déjà un compte chez leur employeur. Plutôt que d'en créer 400 de plus,
 Alcyon va **faire confiance** au fournisseur d'identité de Logivia. Il est déjà en service, dans un autre realm.
