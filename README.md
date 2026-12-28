@@ -305,7 +305,7 @@ de cette image :
 |---|---|
 | *Conditional 2FA* : bouton **+ → Add condition → Condition - user role → Add** | la ligne apparaît en bas |
 | Condition - user role | **Required** |
-| Condition - user role, roue dentée **⚙** | *Alias* : `role-mfa` ; *User role* : `mfa-obligatoire` ; **Save** |
+| Condition - user role, roue dentée **⚙** | *Alias* : `role-mfa`. *User role* : cliquez sur **Select Role**, choisissez **Realm roles** (pas *Client roles*), cochez `mfa-obligatoire`, validez. Puis **Save** |
 | Condition - user configured | **Disabled** |
 | OTP Form | **Required** |
 
