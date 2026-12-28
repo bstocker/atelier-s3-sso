@@ -61,7 +61,7 @@ def main() -> int:
               f"{k['ssoSessionIdleTimeout'] // 60} min d'inactivité."]
     LIVRABLES.mkdir(exist_ok=True)
     (LIVRABLES / "schema-authentification.md").write_text("\n".join(t) + "\n", encoding="utf-8")
-    print("Livrable produit : livrables/schema-authentification.md (clic droit → Open Preview). Pensez à le pousser sur GitHub.")
+    print("Livrable produit : livrables/schema-authentification.md\nPour voir le schéma : ouvrez ce fichier dans la liste de gauche, dossier livrables (texte brut ? Ctrl + Maj + V).\nPensez à le pousser sur GitHub.")
     return 0
 
 

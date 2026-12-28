@@ -459,7 +459,11 @@ make check EX=7
 make schema
 ```
 
-produit **`livrables/schema-authentification.md`**, votre livrable fil rouge n° 3, avec son schéma. Poussez-le sur GitHub.
+`make schema` crée un **nouveau fichier**, `livrables/schema-authentification.md` : c'est votre livrable fil rouge n° 3.
+
+**Voir le schéma.** Dans la liste des fichiers à gauche, ouvrez le dossier `livrables` et cliquez sur `schema-authentification.md`.
+Il s'ouvre mis en page, avec le dessin. Si vous voyez du texte brut, cliquez dedans puis appuyez sur **Ctrl + Maj + V**
+(**Cmd + Maj + V** sur Mac). Poussez ensuite ce fichier sur GitHub, qui affiche aussi le dessin.
 
 <details><summary>💡 Indices</summary>
 
@@ -467,7 +471,8 @@ produit **`livrables/schema-authentification.md`**, votre livrable fil rouge n°
 - `session_heures` est un nombre : `0.5` = 30 minutes, avec un **point**, pas une virgule.
 - Caisse : un téléphone personnel est exclu, et 15 caractères à chaque prise de poste aussi. Que reste-t-il ?
 - Assistant d'IA : personne ne tapera de code. Que peut présenter un programme ?
-- Voir le schéma dans VS Code : clic droit sur le fichier → **Open Preview**.
+- Pas de dossier ou de fichier `schema-authentification.md` ? `make schema` ne le crée que si l'exercice 7 est réussi : lisez ce qu'affiche la commande.
+- Aucun aperçu pour `travail/ex7_schema.yaml` : c'est normal, ce fichier contient vos réponses, pas le schéma.
 </details>
 
 ---
