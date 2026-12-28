@@ -194,7 +194,8 @@ def ex4(e: dict) -> Resultat:
             elif dans and x["type"] == "conditional-user-configured":
                 configure = x
         r.verifie(not configure or configure["exigence"] == "DISABLED", "Dans « Conditional 2FA », passez Condition - user configured sur Disabled : elle dispense de code ceux qui n'en ont pas enregistré.")
-    r.verifie(e["otp"], "Personne n'a encore enregistré de code. Connectez-vous au portail avec ilefort et suivez l'écran.")
+    r.verifie(e["otp"], "Personne n'a encore enregistré de code. Connectez-vous au portail avec ilefort, dans une fenêtre privée, et suivez l'écran."
+              if r.erreurs else "Vos réglages sont bons, mais personne n'a encore enregistré de code. Connectez-vous au portail avec ilefort, dans une fenêtre privée, et suivez l'écran.")
     r.verifie(connexions(e, "ilefort"), "ilefort ne s'est pas encore connectée au portail.")
     if r.ok:
         r.info("pgarnier se connecte toujours avec son seul mot de passe : le second facteur suit le risque, pas la personne.")

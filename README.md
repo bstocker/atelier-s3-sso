@@ -311,7 +311,10 @@ de cette image :
 
 **4. Activer la copie.** En haut à droite : **Action → Bind flow → Browser flow → Save**. Tant que ce n'est pas fait, rien ne change.
 
-**5. Essayer.** Déconnectez-vous du portail et entrez avec `ilefort`. Keycloak vous demande d'enregistrer un code :
+**5. Essayer.** Tapez d'abord `make check EX=4`. À ce stade, une seule ligne doit rester : « Vos réglages sont bons, mais personne
+n'a encore enregistré de code ». Toute autre ligne vous dit quel réglage corriger.
+
+Déconnectez-vous ensuite du portail et entrez avec `ilefort`. Keycloak vous demande d'enregistrer un code :
 - **avec votre téléphone** : FreeOTP, Google Authenticator ou Microsoft Authenticator, puis scannez l'image ;
 - **sans téléphone** : cliquez sur **Unable to scan?** (« Impossible de scanner ? »), copiez la clé et tapez-la entre guillemets :
 
@@ -331,6 +334,10 @@ make check EX=4
 - Il y a **deux** lignes « Condition - user configured » dans la page. La bonne est sous **Conditional 2FA**, tout en bas. L'autre dépend de « Organization » : n'y touchez pas.
 - Pourquoi désactiver « user configured » ? Elle signifie « demander le code à ceux qui en ont déjà un ». Quelqu'un qui n'en a jamais enregistré passerait sans.
 - Pourquoi Required et pas Alternative sur OTP Form ? « Alternative » veut dire « ceci ou autre chose ».
+- **Aucun code n'est demandé à `ilefort` ?** Tapez `make check EX=4`. Il y a trois causes possibles :
+  - le groupe n'a pas reçu le rôle (étape 1) ;
+  - la condition ne contient pas le rôle : rouvrez la roue dentée de *Condition - user role*, `mfa-obligatoire` doit être affiché, puis **Save** (étape 3) ;
+  - on ne vous a pas non plus demandé le mot de passe : votre ancienne session est encore ouverte. Essayez dans une **fenêtre privée**.
 - Le code est refusé : il change toutes les 30 secondes. Attendez le suivant et retapez-le.
 - Vous n'êtes plus sûr de votre flux ? Supprimez le lien avec **Bind flow** sur `browser`, effacez la copie et recommencez. C'est tout l'intérêt de travailler sur une copie.
 </details>
