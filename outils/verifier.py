@@ -149,8 +149,12 @@ def ex3(e: dict) -> Resultat:
     durees = {round(x["duree"] / 60, 1) for x in connexions(e)} | {5.0}
     r.verifie(n is not None and any(abs(n - x) <= 0.2 for x in durees), "Q3 : prenez l'access token, calculez exp - iat, puis divisez par 60. Un nombre, sans unité.")
     r.verifie(mot(d.get("cle_necessaire_pour_lire")) == "non", "Q4 : make jeton a-t-il demandé une clé ? Un jeton signé n'est pas un jeton chiffré.")
-    r.verifie(mot(d.get("jeton_falsifie_accepte")) == "non", "Q5 : relisez la réponse du portail après make falsifier.")
-    r.verifie("signature" in mot(d.get("controle_qui_arrete")), "Q5 : quel contrôle arrête le jeton modifié ? Le mot est dans la réponse du portail.")
+    r.verifie(mot(d.get("jeton_falsifie_accepte")) == "non", "Q5 a) : relisez la réponse du portail au jeton n° 2, après make falsifier. 401 veut dire refusé.")
+    controle = mot(d.get("controle_qui_arrete"))
+    if "none" in controle or "algorithme" in controle:
+        r.err("Q5 b) : c'est la réponse au jeton n° 3. La question porte sur le n° 2 : lisez le motif juste au-dessus.")
+    else:
+        r.verifie("signature" in controle, "Q5 b) : lisez le motif affiché sous le jeton n° 2 et recopiez le premier mot.")
     s = d.get("saml") or {}
     for cle, balise in (("iss", "issuer"), ("aud", "audience"), ("groups", "attribute")):
         r.verifie(mot(s.get(cle)).replace("saml:", "").strip("<>") == balise, f"Q6, {cle} : cherchez dans docs/assertion-saml.xml la balise qui contient la même information.")

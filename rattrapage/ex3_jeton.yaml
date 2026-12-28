@@ -28,11 +28,12 @@ duree_acces_minutes: 5
 cle_necessaire_pour_lire: "non"
 
 # Q5. Tapez : make falsifier
-#     La commande présente trois jetons au portail. Regardez le n° 2, celui dont on a
-#     changé les groupes. 200 = accepté, 401 = refusé.
-#     a) Le portail accepte-t-il ce jeton n° 2 ? (oui / non)
-#     b) Quel élément du jeton l'a trahi ? Un mot, écrit dans la réponse du portail.
-#        C'est aussi la troisième partie du jeton dans make jeton.
+#     La commande présente trois jetons au portail, numérotés 1, 2 et 3.
+#     Les DEUX réponses portent sur le jeton n° 2, celui dont on a changé les groupes.
+#     a) Le portail accepte-t-il le jeton n° 2 ? (oui / non)
+#        200 = accepté, 401 = refusé.
+#     b) Quel élément du jeton n° 2 l'a trahi ? Lisez le « motif » affiché sous le n° 2 et
+#        recopiez un seul mot. C'est aussi la troisième partie du jeton dans make jeton.
 jeton_falsifie_accepte: "non"
 controle_qui_arrete: "signature"
 

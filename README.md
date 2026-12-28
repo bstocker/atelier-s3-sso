@@ -228,7 +228,7 @@ make falsifier
 ```
 
 La commande présente trois jetons au portail : le vrai, un jeton modifié, puis un jeton qui se dit non signé. Le portail répond
-`200` s'il accepte et `401` s'il refuse. Répondez à la question 5.
+`200` s'il accepte et `401` s'il refuse. Répondez à la question 5 : elle porte seulement sur le **jeton n° 2**, le jeton modifié.
 
 **3. Mettre les droits dans le jeton (7 min).** Pour l'instant, le portail sait **qui** est là, pas **ce qu'il peut faire**.
 **Clients → portail-paiements → onglet Client scopes → portail-paiements-dedicated → Configure a new mapper →
